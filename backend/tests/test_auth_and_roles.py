@@ -1,4 +1,14 @@
+from app.config import normalize_database_url
 from tests.conftest import auth_headers
+
+
+def test_normalize_render_ssl_database_url():
+    clean_url, require_ssl = normalize_database_url(
+        "postgres://u:p@dpg-xyz-a.oregon-postgres.render.com:5432/vishwaas_ai?sslmode=require"
+    )
+    assert clean_url.startswith("postgresql+pg8000://")
+    assert "sslmode" not in clean_url
+    assert require_ssl is True
 
 
 def test_health_endpoint(client):
