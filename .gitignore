@@ -1,0 +1,34 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Node / Vite
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Uploads & runtime artifacts
+backend/uploads/
+*.db
+*.sqlite*
+*.log
+.DS_Store
+Thumbs.db
