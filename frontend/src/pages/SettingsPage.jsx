@@ -1,10 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Save, Settings } from 'lucide-react'
 import AccessibleButton from '../components/AccessibleButton'
 import AppShell from '../components/AppShell'
 import { useAccessibility } from '../context/AccessibilityContext'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { localizeName } from '../i18n/nameLocalization'
 import { LANGUAGES } from '../i18n/translations'
 import { api, extractErrorMessage } from '../services/api'
 
@@ -14,12 +15,22 @@ export default function SettingsPage() {
   const { showToast } = useToast()
 
   const [profile, setProfile] = useState({
-    full_name: user?.full_name || '',
+    full_name: localizeName(user?.full_name || 'Ramesh Kulkarni', prefs.language),
     phone: user?.phone || '',
     city: user?.city || '',
     age_group: user?.age_group || '60+',
   })
+  const [nameEdited, setNameEdited] = useState(false)
   const [saving, setSaving] = useState(false)
+
+  useEffect(() => {
+    if (!nameEdited && user?.full_name) {
+      setProfile((p) => ({
+        ...p,
+        full_name: localizeName(user.full_name, prefs.language),
+      }))
+    }
+  }, [prefs.language, user?.full_name, nameEdited])
 
   const handleSaveProfile = async (e) => {
     e.preventDefault()
@@ -27,6 +38,7 @@ export default function SettingsPage() {
     try {
       const res = await api.put('/users/me', profile)
       if (res.data?.data?.user) setUser(res.data.data.user)
+      setNameEdited(false)
       showToast('✓', 'success')
     } catch (err) {
       showToast(extractErrorMessage(err, 'Could not save profile.'), 'error')
@@ -60,7 +72,10 @@ export default function SettingsPage() {
                   type="text"
                   required
                   value={profile.full_name}
-                  onChange={(e) => setProfile((p) => ({ ...p, full_name: e.target.value }))}
+                  onChange={(e) => {
+                    setNameEdited(true)
+                    setProfile((p) => ({ ...p, full_name: e.target.value }))
+                  }}
                   className="w-full min-h-[50px] rounded-xl border-2 border-borderline px-4 text-lg"
                 />
               </div>

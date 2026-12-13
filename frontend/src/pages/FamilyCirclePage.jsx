@@ -6,10 +6,11 @@ import ConfirmationDialog from '../components/ConfirmationDialog'
 import VerificationRequestCard from '../components/VerificationRequestCard'
 import { useAccessibility } from '../context/AccessibilityContext'
 import { useToast } from '../context/ToastContext'
+import { localizeName, localizeRelation } from '../i18n/nameLocalization'
 import { api, extractErrorMessage } from '../services/api'
 
 export default function FamilyCirclePage() {
-  const { t } = useAccessibility()
+  const { prefs, t } = useAccessibility()
   const { showToast } = useToast()
 
   const [contacts, setContacts] = useState([])
@@ -148,7 +149,7 @@ export default function FamilyCirclePage() {
                   >
                     {contacts.map((c) => (
                       <option key={c.id} value={c.id}>
-                        {c.contact_name} ({c.relationship_label})
+                        {localizeName(c.contact_name, prefs.language)} ({localizeRelation(c.relationship_label, prefs.language)})
                       </option>
                     ))}
                   </select>
@@ -210,9 +211,9 @@ export default function FamilyCirclePage() {
                   <li key={c.id} className="rounded-2xl border border-borderline bg-canvas p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <div>
-                        <p className="text-lg font-bold text-ink">{c.contact_name}</p>
+                        <p className="text-lg font-bold text-ink">{localizeName(c.contact_name, prefs.language)}</p>
                         <p className="text-base text-muted">
-                          {c.relationship_label} • {c.partner_email}
+                          {localizeRelation(c.relationship_label, prefs.language)} • {c.partner_email}
                         </p>
                       </div>
                       <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#E9F9EE] text-safe text-sm font-bold">
@@ -296,7 +297,7 @@ export default function FamilyCirclePage() {
                 {invitations.map((inv) => (
                   <div key={inv.id} className="flex items-center justify-between text-sm bg-canvas p-3 rounded-xl border border-borderline">
                     <span>
-                      <strong>{inv.invitee_name}</strong> ({inv.relationship_label})
+                      <strong>{localizeName(inv.invitee_name, prefs.language)}</strong> ({localizeRelation(inv.relationship_label, prefs.language)})
                     </span>
                     <span className="font-bold uppercase text-forest">{inv.status}</span>
                   </div>
@@ -324,8 +325,8 @@ export default function FamilyCirclePage() {
 
       <ConfirmationDialog
         open={Boolean(removeTarget)}
-        title={removeTarget?.contact_name || ''}
-        message={removeTarget?.relationship_label || ''}
+        title={localizeName(removeTarget?.contact_name || '', prefs.language)}
+        message={localizeRelation(removeTarget?.relationship_label || '', prefs.language)}
         confirmLabel="OK"
         cancelLabel={t.common.cancel}
         variant="danger"

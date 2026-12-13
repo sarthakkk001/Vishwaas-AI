@@ -23,6 +23,7 @@ import RiskIndicator from '../components/RiskIndicator'
 import { useAccessibility } from '../context/AccessibilityContext'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { localizeName, localizeRelation } from '../i18n/nameLocalization'
 import { api, extractErrorMessage } from '../services/api'
 
 export default function SeniorDashboardPage() {
@@ -71,9 +72,11 @@ export default function SeniorDashboardPage() {
   const totalLessons = lessons.length || 7
   const highRiskCount = recentChecks.filter((c) => c.risk_level === 'high').length
 
+  const displayName = localizeName(user?.full_name || 'Ramesh Kulkarni', prefs.language)
+
   const handleListenSummary = () => {
     readAloud(
-      `${t.dashboard.greetingPrefix} ${user?.full_name || 'Ramesh Ji'}. ${t.dashboard.coreQuestion} ${t.dashboard.statusDesc}`,
+      `${t.dashboard.greetingPrefix} ${displayName}. ${t.dashboard.coreQuestion} ${t.dashboard.statusDesc}`,
       t.a11y.speakingActive
     )
   }
@@ -119,7 +122,7 @@ export default function SeniorDashboardPage() {
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight">
-              {t.dashboard.greetingPrefix} {user?.full_name || 'Ramesh Kulkarni'}!
+              {t.dashboard.greetingPrefix} {displayName}!
             </h1>
             <p className="text-lg sm:text-xl text-blue-100 font-medium leading-relaxed">
               {t.dashboard.coreQuestion}
@@ -286,7 +289,7 @@ export default function SeniorDashboardPage() {
                       className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softblue text-safe text-xs font-bold mr-1.5"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      {c.contact_name} ({c.relationship_label})
+                      {localizeName(c.contact_name, prefs.language)} ({localizeRelation(c.relationship_label, prefs.language)})
                     </span>
                   ))}
                 </div>

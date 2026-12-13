@@ -7,11 +7,12 @@ import Logo from '../components/Logo'
 import { useAccessibility } from '../context/AccessibilityContext'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { localizeName } from '../i18n/nameLocalization'
 import { extractErrorMessage } from '../services/api'
 
 export default function LoginPage() {
   const { login } = useAuth()
-  const { t } = useAccessibility()
+  const { prefs, t } = useAccessibility()
   const { showToast } = useToast()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
@@ -25,7 +26,7 @@ export default function LoginPage() {
     setSubmitting(true)
     try {
       const user = await login(email.trim(), password)
-      showToast(`${t.dashboard.greetingPrefix} ${user.full_name}!`, 'success')
+      showToast(`${t.dashboard.greetingPrefix} ${localizeName(user.full_name, prefs.language)}!`, 'success')
       if (user.role === 'admin') navigate('/admin')
       else if (user.role === 'family') navigate('/family-dashboard')
       else navigate('/')

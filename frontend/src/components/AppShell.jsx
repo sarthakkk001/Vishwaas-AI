@@ -24,10 +24,13 @@ import { useAuth } from '../context/AuthContext'
 import AccessibilityToolbar from './AccessibilityToolbar'
 import Logo from './Logo'
 import NotificationPanel from './NotificationPanel'
+import { getNameInitial, localizeName } from '../i18n/nameLocalization'
 
 export default function AppShell({ children, pageTitle = '' }) {
   const { user } = useAuth()
-  const { t, isSpeaking, speakingLabel, stopAloud } = useAccessibility()
+  const { prefs, t, isSpeaking, speakingLabel, stopAloud } = useAccessibility()
+  const displayUserName = localizeName(user?.full_name || 'Ramesh Kulkarni', prefs.language)
+  const displayInitial = getNameInitial(displayUserName, 'R')
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
   const [notifications, setNotifications] = useState([])
@@ -181,10 +184,10 @@ export default function AppShell({ children, pageTitle = '' }) {
           >
             <div className="flex items-center gap-3 min-w-0">
               <span className="w-9 h-9 rounded-xl bg-pine text-mint flex items-center justify-center text-sm font-extrabold shrink-0">
-                {user?.full_name?.[0]?.toUpperCase() || 'R'}
+                {displayInitial}
               </span>
               <div className="min-w-0">
-                <p className="font-bold text-sm text-ink truncate">{user?.full_name || 'Ramesh Kulkarni'}</p>
+                <p className="font-bold text-sm text-ink truncate">{displayUserName}</p>
                 <p className="text-xs font-semibold text-teal truncate">{t.nav.settings}</p>
               </div>
             </div>

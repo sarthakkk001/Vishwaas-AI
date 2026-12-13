@@ -2,10 +2,13 @@ import React, { useEffect, useState } from 'react'
 import { BarChart3, BookOpen, PlusCircle, ShieldAlert, Users } from 'lucide-react'
 import AccessibleButton from '../components/AccessibleButton'
 import AppShell from '../components/AppShell'
+import { useAccessibility } from '../context/AccessibilityContext'
 import { useToast } from '../context/ToastContext'
+import { localizeName } from '../i18n/nameLocalization'
 import { api, extractErrorMessage } from '../services/api'
 
 export default function AdminDashboardPage() {
+  const { prefs } = useAccessibility()
   const { showToast } = useToast()
   const [analytics, setAnalytics] = useState(null)
   const [users, setUsers] = useState([])
@@ -50,7 +53,7 @@ export default function AdminDashboardPage() {
   const handleToggleUser = async (userItem) => {
     try {
       await api.patch(`/admin/users/${userItem.id}`, { is_active: !userItem.is_active })
-      showToast(`User ${userItem.full_name} updated.`, 'success')
+      showToast(`User ${localizeName(userItem.full_name, prefs.language)} updated.`, 'success')
       loadAdminData()
     } catch (err) {
       showToast(extractErrorMessage(err, 'Could not update user.'), 'error')
@@ -218,7 +221,7 @@ export default function AdminDashboardPage() {
               <tbody className="divide-y divide-borderline text-base">
                 {users.map((u) => (
                   <tr key={u.id}>
-                    <td className="py-3 pr-4 font-bold text-ink">{u.full_name}</td>
+                    <td className="py-3 pr-4 font-bold text-ink">{localizeName(u.full_name, prefs.language)}</td>
                     <td className="py-3 pr-4 text-muted">{u.email}</td>
                     <td className="py-3 pr-4 capitalize">{u.role}</td>
                     <td className="py-3 pr-4">

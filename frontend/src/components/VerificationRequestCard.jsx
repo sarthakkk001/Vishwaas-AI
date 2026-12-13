@@ -1,5 +1,7 @@
 import React from 'react'
 import { CheckCircle2, Clock, HelpCircle, PhoneCall, ShieldCheck } from 'lucide-react'
+import { useAccessibility } from '../context/AccessibilityContext'
+import { localizeName, localizeRelation } from '../i18n/nameLocalization'
 import AccessibleButton from './AccessibleButton'
 
 const RESPONSE_LABELS = {
@@ -26,9 +28,11 @@ export default function VerificationRequestCard({
   onRespond = null,
   respondingId = null,
 }) {
+  const { prefs, t } = useAccessibility()
   const respMeta = requestItem.family_response_type
     ? RESPONSE_LABELS[requestItem.family_response_type]
     : null
+  const localizedRelation = localizeRelation(requestItem.relationship_label, prefs.language)
 
   return (
     <article className="hc-card bg-surface border border-borderline rounded-card p-6 shadow-card space-y-4">
@@ -38,11 +42,11 @@ export default function VerificationRequestCard({
           <p className="text-base text-muted hc-muted mt-1">
             {isFamilyView ? (
               <>
-                From: <strong className="text-ink">{requestItem.senior_name}</strong> ({requestItem.relationship_label})
+                From: <strong className="text-ink">{localizeName(requestItem.senior_name, prefs.language)}</strong> ({localizedRelation})
               </>
             ) : (
               <>
-                Sent to: <strong className="text-ink">{requestItem.family_name}</strong> ({requestItem.relationship_label})
+                Sent to: <strong className="text-ink">{localizeName(requestItem.family_name, prefs.language)}</strong> ({localizedRelation})
               </>
             )}
           </p>
@@ -55,7 +59,7 @@ export default function VerificationRequestCard({
           }`}
         >
           {requestItem.status === 'responded' ? <ShieldCheck className="w-4 h-4" /> : <Clock className="w-4 h-4" />}
-          {requestItem.status === 'responded' ? 'Responded' : 'Waiting for Reply'}
+          {requestItem.status === 'responded' ? t.family.responded : t.family.waitingReply}
         </span>
       </div>
 

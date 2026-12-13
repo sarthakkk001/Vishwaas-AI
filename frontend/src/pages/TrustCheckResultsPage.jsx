@@ -16,6 +16,7 @@ import AppShell from '../components/AppShell'
 import RiskIndicator from '../components/RiskIndicator'
 import { useAccessibility } from '../context/AccessibilityContext'
 import { useToast } from '../context/ToastContext'
+import { localizeName, localizeRelation } from '../i18n/nameLocalization'
 import { api, extractErrorMessage } from '../services/api'
 
 export default function TrustCheckResultsPage() {
@@ -323,7 +324,7 @@ export default function TrustCheckResultsPage() {
                 >
                   {contacts.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.contact_name} ({c.relationship_label})
+                      {localizeName(c.contact_name, prefs.language)} ({localizeRelation(c.relationship_label, prefs.language)})
                     </option>
                   ))}
                 </select>

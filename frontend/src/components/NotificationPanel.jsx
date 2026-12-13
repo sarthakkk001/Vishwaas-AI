@@ -2,10 +2,11 @@ import React from 'react'
 import { Bell, Check } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useAccessibility } from '../context/AccessibilityContext'
+import { localizeNotificationText } from '../i18n/nameLocalization'
 
 export default function NotificationPanel({ notifications = [], onMarkRead, onMarkAllRead, onClose }) {
   const navigate = useNavigate()
-  const { t } = useAccessibility()
+  const { prefs, t } = useAccessibility()
 
   return (
     <div
@@ -41,7 +42,7 @@ export default function NotificationPanel({ notifications = [], onMarkRead, onMa
               }`}
             >
               <div className="flex items-start justify-between gap-2">
-                <p className="font-bold text-base text-ink">{note.title}</p>
+                <p className="font-bold text-base text-ink">{localizeNotificationText(note.title, prefs.language)}</p>
                 {!note.is_read && (
                   <button
                     type="button"
@@ -53,7 +54,7 @@ export default function NotificationPanel({ notifications = [], onMarkRead, onMa
                   </button>
                 )}
               </div>
-              <p className="text-sm text-muted mt-1">{note.message}</p>
+              <p className="text-sm text-muted mt-1">{localizeNotificationText(note.message, prefs.language)}</p>
               {note.action_url && (
                 <button
                   type="button"

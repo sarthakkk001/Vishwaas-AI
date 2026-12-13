@@ -6,6 +6,7 @@ import VerificationRequestCard from '../components/VerificationRequestCard'
 import { useAccessibility } from '../context/AccessibilityContext'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { localizeName, localizeRelation } from '../i18n/nameLocalization'
 import { api, extractErrorMessage } from '../services/api'
 
 export default function FamilyDashboardPage() {
@@ -78,7 +79,7 @@ export default function FamilyDashboardPage() {
               <UserCheck className="w-4 h-4 text-teal" />
               Caregiver & Trusted Contact Workspace
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-navy">Welcome, {user?.full_name}</h1>
+            <h1 className="text-3xl sm:text-4xl font-bold text-navy">Welcome, {localizeName(user?.full_name, prefs.language)}</h1>
             <p className="text-lg text-muted">
               Review verification requests shared with your consent and help your loved ones decide calmly.
             </p>
@@ -116,7 +117,7 @@ export default function FamilyDashboardPage() {
               {pendingInvites.map((inv) => (
                 <div key={inv.id} className="hc-card bg-surface border border-borderline rounded-card p-5 shadow-card space-y-3">
                   <p className="text-lg font-bold text-ink">
-                    {inv.senior_name} invited you ({inv.relationship_label})
+                    {localizeName(inv.senior_name, prefs.language)} invited you ({localizeRelation(inv.relationship_label, prefs.language)})
                   </p>
                   <p className="text-base text-muted">Code: {inv.invitation_code}</p>
                   <div className="flex gap-3">
@@ -159,7 +160,7 @@ export default function FamilyDashboardPage() {
                   {req.status === 'pending' && (
                     <div className="bg-surface border border-borderline rounded-2xl p-4">
                       <label htmlFor={`note-${req.id}`} className="block text-sm font-bold text-ink mb-1">
-                        Optional note for {req.senior_name} (e.g., &ldquo;I called Rohan directly—he did NOT ask for money&rdquo;)
+                        Optional note for {localizeName(req.senior_name, prefs.language)} (e.g., &ldquo;I called {localizeName('Rohan', prefs.language)} directly—he did NOT ask for money&rdquo;)
                       </label>
                       <input
                         id={`note-${req.id}`}
